@@ -325,7 +325,7 @@ def analyze_resection(anat: Anatomy, resection, patient: PatientInfo | None = No
     for t in tumors:
         if t.margin_mm < 0:
             alerts.append(("critique", f"Tumeur {t.index} traversée par le plan ({t.in_remnant_pct:.0f} % dans le foie restant) : R1/R2"))
-        elif t.margin_mm < target_margin_mm:
+        elif t.margin_mm < target_margin_mm - 0.5:  # tolérance d'arrondi voxel
             alerts.append(("modéré", f"Tumeur {t.index} : marge {t.margin_mm:.1f} mm < {target_margin_mm:.0f} mm"))
     for lab, r in vres.items():
         if r.at_risk_pct_of_flr >= 5:

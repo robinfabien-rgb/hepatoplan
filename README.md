@@ -78,3 +78,9 @@ pytest -q            # tests sur fantôme synthétique
 ```
 
 Architecture : `HepatoPlan/HepatoPlan.py` contient l'interface et le lien avec la scène Slicer. `HepatoPlan/HepatoPlanLib/` contient le calcul pur (numpy/scipy), testable et réutilisable hors de Slicer.
+
+## Exemple
+
+Scanner réel du jeu public MSD *Hepatic Vessel* (cas 265). Le foie, la VCI et le tronc porte ont été segmentés par TotalSegmentator, les vaisseaux et la tumeur proviennent des annotations d'experts. Le plan a été proposé par l'optimiseur (marge cible 10 mm) : FLR 65,6 %, une section portale de 7,5 mm. Rapport complet : `docs/exemple_msd_cas265_rapport.md`.
+
+![Cas 265](docs/exemple_msd_cas265.png)

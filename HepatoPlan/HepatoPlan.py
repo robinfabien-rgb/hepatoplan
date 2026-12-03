@@ -184,6 +184,7 @@ class HepatoPlanWidget(ScriptedLoadableModuleWidget, VTKObservationMixin):
         plane = slicer.mrmlScene.AddNewNodeByClass("vtkMRMLMarkupsPlaneNode", "Plan de résection")
         plane.SetPlaneType(plane.PlaneType3Points)
         self.planeSel.setCurrentNode(plane)
+        slicer.modules.markups.logic().SetActiveList(plane)
         slicer.modules.markups.logic().StartPlaceMode(0)
         self.log("Cliquer 3 points sur le futur plan de transection (vues 2D ou 3D).")
 
