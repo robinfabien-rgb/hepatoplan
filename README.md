@@ -15,7 +15,9 @@ HepatoPlan reconstruit en 3D le foie, la ou les tumeurs, les trois réseaux vasc
 | Quels segments sont emportés ? | Volume de chaque segment de Couinaud et pourcentage réséqué |
 | Où couper pour le meilleur compromis ? | **Optimiseur** : explore des milliers d'orientations, garde la marge cible, maximise le FLR fonctionnel et pénalise les grosses sections |
 
-## Installation dans 3D Slicer (≥ 5.2)
+## Installation dans 3D Slicer (testé avec Slicer 5.12.4)
+
+![HepatoPlan dans Slicer](docs/capture_slicer.png)
 
 1. Télécharger ce dossier.
 2. Dans Slicer : *Edit → Application Settings → Modules → Additional module paths*, ajouter le dossier `HepatoPlan/HepatoPlan` (celui qui contient `HepatoPlan.py`), puis redémarrer.

@@ -215,6 +215,11 @@ class HepatoPlanWidget(ScriptedLoadableModuleWidget, VTKObservationMixin):
             self.removeObserver(self._planeObserved, slicer.vtkMRMLMarkupsNode.PointModifiedEvent, self.onPlaneMoved)
             self.removeObserver(self._planeObserved, slicer.vtkMRMLMarkupsNode.PointPositionDefinedEvent, self.onPlaneMoved)
         self._planeObserved = node
+        # un seul plan visible à la fois : celui qui est analysé
+        for other in slicer.util.getNodesByClass("vtkMRMLMarkupsPlaneNode"):
+            d = other.GetDisplayNode()
+            if d:
+                d.SetVisibility(other is node)
         if node is not None:
             self.addObserver(node, slicer.vtkMRMLMarkupsNode.PointModifiedEvent, self.onPlaneMoved)
             self.addObserver(node, slicer.vtkMRMLMarkupsNode.PointPositionDefinedEvent, self.onPlaneMoved)
