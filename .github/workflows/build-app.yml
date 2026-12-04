@@ -1,0 +1,46 @@
+name: Construire l'application
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r app/requirements.txt pyinstaller pytest
+      - name: Tests du moteur
+        run: pytest -q tests
+      - name: Exécutable
+        working-directory: app
+        run: pyinstaller -y HepatoPlan.spec
+      - name: Archive (Windows)
+        if: runner.os == 'Windows'
+        run: Compress-Archive -Path app/dist/HepatoPlan -DestinationPath HepatoPlan-windows.zip
+      - name: Archive (macOS)
+        if: runner.os == 'macOS'
+        run: cd app/dist && ditto -c -k --keepParent HepatoPlan.app ../../HepatoPlan-macos.zip
+      - name: Archive (Linux)
+        if: runner.os == 'Linux'
+        run: cd app/dist && tar czf ../../HepatoPlan-linux.tar.gz HepatoPlan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HepatoPlan-${{ runner.os }}
+          path: HepatoPlan-*
+      - name: Publier la version
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: HepatoPlan-*

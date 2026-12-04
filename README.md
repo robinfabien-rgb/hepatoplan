@@ -1,6 +1,8 @@
 # HepatoPlan
 
-**Planification 3D d'hépatectomie à partir du scanner et de l'IRM : extension de recherche pour 3D Slicer.**
+**Planification 3D d'hépatectomie à partir du scanner et de l'IRM.** Disponible en **application de bureau indépendante** (dossier [`app/`](app/README.md)) et en **extension 3D Slicer**.
+
+![Application HepatoPlan](docs/capture_application.png)
 
 > ⚠️ Outil de **recherche**, non certifié dispositif médical (MDR). Les résultats ne doivent pas guider seuls une décision chirurgicale.
 

@@ -4,3 +4,7 @@ __pycache__/
 *.nii.gz
 *.nrrd
 data/
+app/build/
+app/dist/
+app/.venv/
+*.zip
