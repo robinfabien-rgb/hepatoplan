@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        os: [windows-latest, macos-latest, macos-15-intel, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -35,13 +35,13 @@ jobs:
         run: Compress-Archive -Path app/dist/HepatoPlan -DestinationPath HepatoPlan-windows.zip
       - name: Archive (macOS)
         if: runner.os == 'macOS'
-        run: cd app/dist && ditto -c -k --keepParent HepatoPlan.app ../../HepatoPlan-macos.zip
+        run: cd app/dist && ditto -c -k --keepParent HepatoPlan.app ../../HepatoPlan-${{ matrix.os == 'macos-15-intel' && 'macos-intel' || 'macos' }}.zip
       - name: Archive (Linux)
         if: runner.os == 'Linux'
         run: cd app/dist && tar czf ../../HepatoPlan-linux.tar.gz HepatoPlan
       - uses: actions/upload-artifact@v4
         with:
-          name: HepatoPlan-${{ runner.os }}
+          name: HepatoPlan-${{ matrix.os }}
           path: HepatoPlan-*
       - name: Publier la version (étiquette)
         if: startsWith(github.ref, 'refs/tags/')
