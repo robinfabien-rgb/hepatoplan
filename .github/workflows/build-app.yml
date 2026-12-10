@@ -3,7 +3,11 @@ name: Construire l'application
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     tags: ["v*"]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -39,8 +43,18 @@ jobs:
         with:
           name: HepatoPlan-${{ runner.os }}
           path: HepatoPlan-*
-      - name: Publier la version
+      - name: Publier la version (étiquette)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
+          files: HepatoPlan-*
+      - name: Publier la dernière version de main
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: derniere-version
+          name: "HepatoPlan — dernière version"
+          body: "Construite automatiquement depuis la branche main. Outil de recherche, non certifié dispositif médical."
+          prerelease: true
+          make_latest: true
           files: HepatoPlan-*
